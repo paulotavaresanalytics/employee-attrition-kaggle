@@ -1,6 +1,6 @@
 # Predicting Employee Attrition — tentativas, prós e contras
 Paulo conduz, IA auxilia. Prazo 31/12/2026. Métrica ROC AUC.
-Melhor: v3, 0,83718, posição 1634 (21/12/2026).
+Melhor público: v3, 0,83718. Melhor OOF: v11, 0,83614. Posição 1.663 (22/12/2026).
 
 ## v1 MVP LightGBM 5-fold — OOF 0,83539, leaderboard 0,83705
 Prós: baseline rápido, validado, pipeline reutilizável.
@@ -42,9 +42,16 @@ Contras: correlações 0,999+, modelos concordam em tudo.
 Prós: ataca o test direto, usa 100% dos dados.
 Contras: abaixo da v3, sem validação OOF.
 
-## v11 Bagging 5 seeds — rodando
-Prós: reduz variância, ganho pequeno mas real em geral.
-Contras: 75 treinos, custo alto de Colab.
+## v11 Bagging 5 seeds — OOF 0,83614, leaderboard 0,83716 (submetida 22/12 com ok de Paulo)
+Prós: melhor OOF das 11 versões, delta +0,00017 sobre a v3; reduz variância.
+Contras: 75 treinos, 2h42 no Colab CPU; público ficou abaixo da v3 (0,83718, melhor segue v3, posição 1.663 em 22/12).
+
+## v12 Dados sintéticos imitando o gerador — OOF 0,83565, não submetida
+Prós: atacou a hipótese do gerador (bootstrap + jitter, professor ensemble rotulando milhões de sintéticas com rótulo suave, aluno GBDT); screening passou no gate.
+Contras: delta -0,00031 vs v3 e -0,00048 vs v11; arquivo salvo saiu com 216.000 linhas em vez de 299.867, nem submeteria assim.
+
+## Benchmarking dos notebooks públicos (22/12)
+O topo público (~0,83955, dezenas empatados) é rank-fitting sobre arquivos públicos de outros competidores, com pesos/resíduos escolhidos pelo score público e cópia da ordem de um arquivo-âncora. Os próprios autores admitem que não há OOF independente e que o privado pode andar ao contrário. Não copiamos: é overfit no split público, não modelo melhor. Ideias honestas e transferíveis (dados sintéticos em escala, modelo generativo por campo, source-match, TE de pares) foram avaliadas; a v12 testou a do gerador.
 
 ## Lição
-7+ abordagens bateram no mesmo teto (~0,836 OOF). O limite parece ser do dado sintético, não do modelo. Líder em 0,84277 sugere truque de geração ainda não descoberto.
+12 abordagens bateram no mesmo teto (~0,836 OOF). O limite parece ser do dado sintético, não do modelo. Chegamos ao topo das possibilidades honestas; o que vale é o desenvolvimento humano, sem trapaça.
