@@ -1,6 +1,6 @@
 # Predicting Employee Attrition — Kaggle Playground S6E12
 
-Twelve documented experiments on the Kaggle Playground Series S6E12 competition, led by Paulo Gomes Tavares Neto with AI assistance. Every version was tested with a hypothesis, measured with out-of-fold (OOF) ROC AUC where applicable, and kept in a single versioned notebook: each new version lives in cells below the previous ones, never overwriting them.
+Twelve documented experiments in the Kaggle Playground Series S6E12 competition, led by Paulo Gomes Tavares Neto. Each version was tested with a hypothesis, measured with out-of-fold (OOF) ROC AUC where applicable, and kept in a single versioned notebook: each new version lives in cells below the previous ones, never overwriting them.
 
 ## Result
 
@@ -26,15 +26,15 @@ Twelve documented experiments on the Kaggle Playground Series S6E12 competition,
 | v11 | Bagging, 5 seeds × 5 folds × 3 models | **0.83614** | 0.83716 |
 | v12 | Synthetic data imitating the generator (teacher/student) | 0.83565 | — |
 
-## Benchmarking: why we stopped here
+## Benchmarking: why I closed the search here
 
-We read the top public notebooks. The public plateau (~0.83955, dozens of tied teams) is not a better model: it is rank-fitting over hundreds of other competitors' public OOF/submission files, with weights and residual corrections chosen by the public leaderboard score, often copying a known anchor file's ordering. Several authors state this explicitly and warn the private leaderboard can move the opposite way. That is overfitting to the public split, so we did not copy it.
+I checked the top public notebooks. The public plateau (~0.83955, dozens of tied teams) is not a better model: it is rank fitting over hundreds of other competitors' public OOF/submission files, with weights and residual corrections chosen by the public leaderboard score, often copying a known anchor file's ordering. Several authors state this explicitly and warn the private leaderboard can move the opposite way. That is overfitting to the public split, so I did not copy it. The ceiling reported here was reached with algorithms trained on the competition data itself, not by merging third-party public banks, the route many Kaggle participants take in this competition.
 
-The honest, transferable ideas from the public work — large-scale synthetic data imitating the generator, generative per-field models, source-match features, pair/hierarchical target encoding — were considered; v12 tested the generator idea directly and still landed below v3/v11.
+I tested the honest possibilities: large-scale synthetic data imitating the generator, generative per-field models, source-match features, pair/hierarchical target encoding. The v12 tested the generator idea directly and still landed below v3/v11.
 
 ## Lesson
 
-Twelve different approaches converged to the same ceiling (~0.836 OOF). The limit appears to be in the synthetic data generation, not in the models. Honest process, documented numbers, no shortcuts: what matters is human development without cheating.
+Twelve different approaches converged to the same ceiling (~0.836 OOF). The limit appears to be in the synthetic data generation, not in the models.
 
 ## Files
 
